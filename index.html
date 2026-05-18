@@ -204,10 +204,14 @@ const SEASON_CONFIG = {
 };
 
 function getSolarTerm(d){
-  let t = SOLAR_TERMS[SOLAR_TERMS.length-1][2];
+  let t=SOLAR_TERMS[SOLAR_TERMS.length-1][2];
+  let m=d.getMonth()+1,day=d.getDate();
+  // Treat Jan-Feb as months 13-14 for correct cross-year comparison
+  let dOrd=(m<=2?m+12:m)*100+day;
   for(let i=0;i<SOLAR_TERMS.length;i++){
-    let [m,d_,name]=SOLAR_TERMS[i];
-    if(d.getMonth()+1>=m&&d.getDate()>=d_||d.getMonth()+1>m) t=name;
+    let[tm,td_,name]=SOLAR_TERMS[i];
+    let tOrd=(tm<=2?tm+12:tm)*100+td_;
+    if(dOrd>=tOrd) t=name;else break;
   }
   return t;
 }
