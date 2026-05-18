@@ -204,14 +204,14 @@ const SEASON_CONFIG = {
 };
 
 function getSolarTerm(d){
-  let t=SOLAR_TERMS[SOLAR_TERMS.length-1][2];
   let m=d.getMonth()+1,day=d.getDate();
-  // Treat Jan-Feb as months 13-14 for correct cross-year comparison
-  let dOrd=(m<=2?m+12:m)*100+day;
+  // 1月1-19日视为"13月"以正确处理冬至→小寒→大寒的跨年
+  let dKey=(m===1&&day<20)?(m+12)*100+day:m*100+day;
+  let t=SOLAR_TERMS[SOLAR_TERMS.length-1][2];
   for(let i=0;i<SOLAR_TERMS.length;i++){
     let[tm,td_,name]=SOLAR_TERMS[i];
-    let tOrd=(tm<=2?tm+12:tm)*100+td_;
-    if(dOrd>=tOrd) t=name;else break;
+    let tKey=(tm===1&&td_<20)?(tm+12)*100+td_:tm*100+td_;
+    if(dKey>=tKey) t=name;else break;
   }
   return t;
 }
