@@ -7,55 +7,82 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>我的健康计划</title>
 <style>
-:root{--bg:#fafaf8;--card:#fff;--text:#1a1a1a;--muted:#888;--green:#2e7d32;--red:#c62828;--yellow:#f9a825;--border:#e8e8e4;--accent:#5b8c5a;--accent-light:#e8f0e4;--shadow:0 1px 3px rgba(0,0,0,.06)}
-@media(prefers-color-scheme:dark){:root{--bg:#1a1a18;--card:#252523;--text:#e8e8e4;--muted:#999;--green:#4caf50;--red:#ef5350;--yellow:#ffb300;--border:#333;--accent:#6d9e6c;--accent-light:#2a3328;--shadow:0 1px 3px rgba(0,0,0,.3)}}
+:root{--bg:#fafaf8;--card:#fff;--text:#1a1a1a;--muted:#888;--green:#2e7d32;--red:#c62828;--yellow:#f9a825;--border:#e8e8e4;--accent:#5b8c5a;--accent-light:#e8f0e4;--shadow:0 1px 3px rgba(0,0,0,.06);--danger:#e53935}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1a18;--card:#252523;--text:#e8e8e4;--muted:#999;--green:#4caf50;--red:#ef5350;--yellow:#ffb300;--border:#333;--accent:#6d9e6c;--accent-light:#2a3328;--shadow:0 1px 3px rgba(0,0,0,.3);--danger:#ff5252}}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:480px;margin:0 auto;padding:16px;padding-bottom:40px;line-height:1.6;-webkit-tap-highlight-color:transparent}
-.header{text-align:center;padding:12px 0 8px}
-.header .date{font-size:15px;color:var(--muted);margin-bottom:2px}
-.header .term{font-size:28px;font-weight:700;letter-spacing:.5px}
-.header .season-tip{font-size:13px;color:var(--muted);margin-top:4px;padding:6px 14px;background:var(--accent-light);border-radius:20px;display:inline-block}
-.stats-row{display:flex;gap:8px;margin:16px 0}
-.stat-card{flex:1;background:var(--card);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
-.stat-card .val{font-size:26px;font-weight:700}
-.stat-card .lbl{font-size:11px;color:var(--muted);margin-top:2px}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:480px;margin:0 auto;padding:12px 14px 40px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+.header{text-align:center;padding:8px 0 4px}
+.header .date{font-size:14px;color:var(--muted)}
+.header .term{font-size:26px;font-weight:700;letter-spacing:.5px}
+.header .season-tip{font-size:12px;color:var(--muted);margin-top:2px;padding:4px 12px;background:var(--accent-light);border-radius:16px;display:inline-block}
+.toolbar{display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.toolbar button{padding:5px 12px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:12px;cursor:pointer;font-weight:500;transition:all .15s}
+.toolbar button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stats-row{display:flex;gap:6px;margin:12px 0}
+.stat-card{flex:1;background:var(--card);border-radius:12px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
+.stat-card .val{font-size:24px;font-weight:700}
+.stat-card .lbl{font-size:10px;color:var(--muted);margin-top:1px}
 .stat-card .val.green{color:var(--green)}
 .stat-card .val.red{color:var(--red)}
 .stat-card .val.yellow{color:var(--yellow)}
-.section{margin:16px 0}
-.section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;padding-left:4px}
-.time-block{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:8px;box-shadow:var(--shadow);border-left:3px solid var(--accent);transition:opacity .3s}
+.section{margin:12px 0}
+.section-title{font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--muted);margin-bottom:6px;padding-left:2px;display:flex;align-items:center;gap:6px}
+.section-title .time-edit{font-size:11px;color:var(--accent);background:var(--accent-light);padding:1px 8px;border-radius:10px;cursor:pointer;border:none;font-weight:600}
+.section-title .time-edit input{width:50px;font-size:11px;background:transparent;border:none;color:var(--accent);font-weight:600;text-align:center;outline:none}
+.time-block{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:6px;box-shadow:var(--shadow);border-left:3px solid var(--accent);position:relative}
 .time-block.done{opacity:.5;border-left-color:var(--green)}
-.time-block .time-label{font-size:11px;font-weight:600;color:var(--accent);margin-bottom:6px;letter-spacing:.5px}
 .time-block .items{list-style:none}
-.time-block .items li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px;cursor:pointer;user-select:none}
-.time-block .items li .checkbox{width:22px;height:22px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.time-block .items li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;cursor:pointer;user-select:none}
+.time-block .items li .checkbox{width:20px;height:20px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .time-block .items li .checkbox.checked{background:var(--green);border-color:var(--green)}
-.time-block .items li .checkbox.checked::after{content:"✓";color:#fff;font-size:12px;font-weight:700}
-.time-block .items li .extra{font-size:12px;color:var(--muted);margin-left:auto}
-.weight-input-row{display:flex;gap:8px;align-items:center}
-.weight-input-row input{flex:1;border:2px solid var(--border);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--bg);color:var(--text);outline:none;transition:border .2s}
+.time-block .items li .checkbox.checked::after{content:"✓";color:#fff;font-size:11px;font-weight:700}
+.time-block .items li .item-text{flex:1;outline:none;border-bottom:1px dashed transparent;padding:1px 2px;transition:border .15s}
+.edit-mode .time-block .items li .item-text{border-bottom-color:var(--border);cursor:text}
+.edit-mode .time-block .items li .item-text:focus{border-bottom-color:var(--accent)}
+.time-block .items li .del-btn{display:none;width:18px;height:18px;border-radius:50%;background:var(--danger);color:#fff;border:none;font-size:10px;cursor:pointer;line-height:1;flex-shrink:0}
+.edit-mode .time-block .items li .del-btn{display:inline-flex;align-items:center;justify-content:center}
+.time-block .add-btn{display:none;margin-top:6px;font-size:12px;color:var(--accent);background:var(--accent-light);border:none;padding:4px 12px;border-radius:10px;cursor:pointer;width:100%;text-align:center;font-weight:500}
+.edit-mode .time-block .add-btn{display:block}
+.weight-input-row{display:flex;gap:6px;align-items:center;margin-top:8px}
+.weight-input-row input{flex:1;border:2px solid var(--border);border-radius:10px;padding:8px 10px;font-size:15px;background:var(--bg);color:var(--text);outline:none}
 .weight-input-row input:focus{border-color:var(--accent)}
-.weight-input-row button{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
-.chart-container{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin:8px 0}
-.chart-container canvas{width:100%;height:200px}
-.heatmap{display:flex;flex-wrap:wrap;gap:3px;padding:4px 0}
-.heatmap .day{width:13px;height:13px;border-radius:2px;background:var(--border)}
-.heatmap .day.d0{background:var(--border)}
-.heatmap .day.d1{background:#c8e6c9}
-.heatmap .day.d2{background:#81c784}
-.heatmap .day.d3{background:#4caf50}
-.heatmap .day.d4{background:#2e7d32}
-.heatmap .day.d5{background:#1b5e20}
-.footer{text-align:center;padding:20px 0;color:var(--muted);font-size:12px}
-.must-do{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
-.must-do ol{padding-left:20px}
-.must-do ol li{font-size:14px;padding:4px 0;font-weight:500}
+.weight-input-row button{background:var(--accent);color:#fff;border:none;padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chart-container{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);margin:6px 0}
+.chart-container canvas{width:100%;height:180px}
+.heatmap{display:flex;flex-wrap:wrap;gap:2px;padding:2px 0}
+.heatmap .day{width:12px;height:12px;border-radius:2px;background:var(--border)}
+.heatmap .day.d0{background:var(--border)}.heatmap .day.d1{background:#c8e6c9}.heatmap .day.d2{background:#81c784}.heatmap .day.d3{background:#4caf50}.heatmap .day.d4{background:#2e7d32}.heatmap .day.d5{background:#1b5e20}
+.must-do{background:var(--card);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.must-do ol{padding-left:18px;font-size:14px}
+.must-do ol li{padding:3px 0;font-weight:500}
+.footer{text-align:center;padding:16px 0;color:var(--muted);font-size:11px}
 .tab-bar{display:flex;gap:2px;background:var(--border);border-radius:12px;padding:2px;margin:8px 0}
-.tab-bar button{flex:1;padding:8px;border:none;background:transparent;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+.tab-bar button{flex:1;padding:6px 4px;border:none;background:transparent;border-radius:10px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
 .tab-bar button.active{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
 .tab-content{display:none}
 .tab-content.active{display:block}
+
+/* AI Panel */
+.ai-card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);margin:8px 0}
+.ai-card h4{font-size:13px;margin-bottom:8px;color:var(--accent)}
+.insight-item{font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)}
+.insight-item:last-child{border-bottom:none}
+.insight-item .insight-icon{margin-right:6px}
+.chat-messages{max-height:300px;overflow-y:auto;margin:8px 0;padding:4px}
+.chat-msg{padding:8px 12px;border-radius:14px;margin:4px 0;max-width:85%;font-size:13px;line-height:1.5}
+.chat-msg.user{background:var(--accent);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.chat-msg.ai{background:var(--accent-light);color:var(--text);margin-right:auto;border-bottom-left-radius:4px}
+.chat-input-row{display:flex;gap:6px}
+.chat-input-row input{flex:1;border:2px solid var(--border);border-radius:20px;padding:8px 14px;font-size:13px;background:var(--bg);color:var(--text);outline:none}
+.chat-input-row input:focus{border-color:var(--accent)}
+.chat-input-row button{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:16px;cursor:pointer;flex-shrink:0}
+.settings-row{margin:8px 0;font-size:12px}
+.settings-row label{display:block;color:var(--muted);margin-bottom:2px}
+.settings-row input{width:100%;border:2px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px;background:var(--bg);color:var(--text);outline:none}
+.settings-row input:focus{border-color:var(--accent)}
+.api-status{font-size:11px;padding:2px 8px;border-radius:8px;display:inline-block}
+.api-status.ok{background:var(--green);color:#fff}
+.api-status.no{background:var(--border);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -66,474 +93,668 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","M
   <div class="season-tip" id="seasonTip"></div>
 </div>
 
+<div class="toolbar">
+  <button id="editToggle" onclick="toggleEdit()">✏️ 编辑模式</button>
+  <button id="resetToday" onclick="resetToday()">🔄 重置今日</button>
+</div>
+
 <div class="stats-row">
-  <div class="stat-card">
-    <div class="val green" id="streakCount">0</div>
-    <div class="lbl">连续达标天</div>
-  </div>
-  <div class="stat-card">
-    <div class="val" id="todayWeight">--</div>
-    <div class="lbl">今日体重 kg</div>
-  </div>
-  <div class="stat-card">
-    <div class="val" id="completionPct">0%</div>
-    <div class="lbl">今日完成</div>
-  </div>
+  <div class="stat-card"><div class="val green" id="streakCount">0</div><div class="lbl">连续达标天</div></div>
+  <div class="stat-card"><div class="val" id="todayWeight">--</div><div class="lbl">今日体重 kg</div></div>
+  <div class="stat-card"><div class="val" id="completionPct">0%</div><div class="lbl">今日完成</div></div>
 </div>
 
 <div class="tab-bar">
   <button class="active" onclick="switchTab('today')">今天</button>
   <button onclick="switchTab('weight')">体重</button>
   <button onclick="switchTab('history')">打卡</button>
+  <button onclick="switchTab('ai')">🤖 AI</button>
 </div>
 
-<!-- 今天 -->
 <div class="tab-content active" id="tab-today">
-  <div class="section">
-    <div class="section-title">🌅 起床 <span id="riseTime"></span></div>
-    <div class="time-block" id="block-morning">
-      <div class="items" id="list-morning"></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">🍳 早餐 8:30</div>
-    <div class="time-block" id="block-breakfast">
-      <div class="items" id="list-breakfast"></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">🥗 午餐 12:30</div>
-    <div class="time-block" id="block-lunch">
-      <div class="items" id="list-lunch"></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">🍵 下午</div>
-    <div class="time-block" id="block-afternoon">
-      <div class="items" id="list-afternoon"></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">🌙 晚餐 18:30</div>
-    <div class="time-block" id="block-dinner">
-      <div class="items" id="list-dinner"></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">🛁 到家</div>
-    <div class="time-block" id="block-evening">
-      <div class="items" id="list-evening"></div>
-    </div>
-  </div>
-
-  <div class="must-do">
-    <div class="section-title">今日必守 5 条</div>
-    <ol id="mustDoList"></ol>
-  </div>
+  <div id="planBlocks"></div>
+  <div class="must-do"><div class="section-title">今日必守</div><ol id="mustDoList"></ol></div>
 </div>
 
-<!-- 体重 -->
 <div class="tab-content" id="tab-weight">
-  <div class="chart-container">
-    <canvas id="weightChart"></canvas>
-  </div>
+  <div class="chart-container"><canvas id="weightChart"></canvas></div>
   <div class="weight-input-row">
-    <input type="number" id="weightInput" placeholder="今早体重 (kg)" step="0.1" min="50" max="100" inputmode="decimal">
+    <input type="number" id="weightInput" placeholder="今早体重 kg" step="0.1" min="40" max="150" inputmode="decimal">
     <button onclick="saveWeight()">记录</button>
   </div>
-  <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px">
-    目标: 69 kg · 已减: <span id="weightLost">--</span> kg · 还需: <span id="weightRemain">--</span> kg
-  </div>
+  <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px">目标 69kg · 已减 <span id="weightLost">--</span> kg · 还需 <span id="weightRemain">--</span> kg</div>
 </div>
 
-<!-- 打卡历史 -->
 <div class="tab-content" id="tab-history">
-  <div class="chart-container">
-    <div class="heatmap" id="heatmap"></div>
-  </div>
-  <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:4px">
-    过去 12 周打卡记录（颜色越深完成越好）
+  <div class="chart-container"><div class="heatmap" id="heatmap"></div></div>
+  <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:4px">过去12周 · 越深越达标</div>
+</div>
+
+<div class="tab-content" id="tab-ai">
+  <div class="ai-card" id="aiInsights"><h4>📊 智能分析</h4><div id="insightContent"><span style="color:var(--muted)">分析中…</span></div></div>
+  <div class="ai-card">
+    <h4>💬 AI 助手</h4>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg ai">你好！我是你的健康助手。我可以分析你的体重趋势、打卡模式，给你个性化建议。<br><br>试试问我：<br>• "我这周表现怎么样？"<br>• "为什么体重不动了？"<br>• "给我下周的建议"</div>
+    </div>
+    <div class="chat-input-row">
+      <input id="chatInput" placeholder="问任何关于你健康的问题…" onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">→</button>
+    </div>
+    <details style="margin-top:8px">
+      <summary style="font-size:11px;color:var(--muted);cursor:pointer">⚙️ API 设置（可选，用于深度分析）</summary>
+      <div class="settings-row">
+        <label>OpenRouter API Key</label>
+        <input id="apiKey" type="password" placeholder="sk-or-v1-…" onchange="saveSettings()">
+      </div>
+      <div class="settings-row">
+        <label>Model</label>
+        <input id="apiModel" value="google/gemini-2.0-flash-001" onchange="saveSettings()">
+      </div>
+      <div style="margin-top:4px"><span class="api-status" id="apiStatus">未配置</span></div>
+    </details>
   </div>
 </div>
 
-<div class="footer">小满 · 养脾胃 · 湿热渐盛，忌贪凉</div>
+<div class="footer" id="footerText"></div>
 
 <script>
-// ═══════════════════════════════════════
-// 节气 & 季节配置（与 Python 脚本同步）
-// ═══════════════════════════════════════
-const SOLAR_TERMS = [
-  [1,20,"大寒"],[2,4,"立春"],[2,19,"雨水"],[3,5,"惊蛰"],
-  [3,20,"春分"],[4,5,"清明"],[4,20,"谷雨"],[5,5,"立夏"],
-  [5,21,"小满"],[6,5,"芒种"],[6,21,"夏至"],[7,7,"小暑"],
-  [7,22,"大暑"],[8,7,"立秋"],[8,23,"处暑"],[9,7,"白露"],
-  [9,23,"秋分"],[10,8,"寒露"],[10,23,"霜降"],[11,7,"立冬"],
-  [11,22,"小雪"],[12,7,"大雪"],[12,22,"冬至"],[1,5,"小寒"]
-];
+// ═══════════════════ 节气数据 ═══════════════════
+const SOLAR_TERMS=[["大寒",1,20],["立春",2,4],["雨水",2,19],["惊蛰",3,5],["春分",3,20],["清明",4,5],["谷雨",4,20],["立夏",5,5],["小满",5,21],["芒种",6,5],["夏至",6,21],["小暑",7,7],["大暑",7,22],["立秋",8,7],["处暑",8,23],["白露",9,7],["秋分",9,23],["寒露",10,8],["霜降",10,23],["立冬",11,7],["小雪",11,22],["大雪",12,7],["冬至",12,22],["小寒",1,5]];
+const SEASON_CFG={立春:{s:"春",rise:"6:00",sleep:"23:00",drink:"山药水温饮",organ:"肝",tip:"阳气初生，早睡早起多散步。葱姜韭菜辛温发散",avoid:"生冷、发怒"},雨水:{s:"春",rise:"6:00",sleep:"23:00",drink:"山药水温饮",organ:"脾",tip:"雨水湿气起。山药茯苓薏米——脾虚的人这个月重点吃",avoid:"生冷、油腻"},惊蛰:{s:"春",rise:"6:00",sleep:"23:00",drink:"山药水+1片姜",organ:"肝",tip:"万物苏醒肝气升发。少怒多舒展。芽菜当令",avoid:"大怒、油腻"},春分:{s:"春",rise:"6:15",sleep:"23:00",drink:"山药水温饮",organ:"肝脾",tip:"阴阳各半饮食最宜均衡。多食芽菜",avoid:"过偏"},清明:{s:"春",rise:"6:00",sleep:"23:00",drink:"山药水+菊花1朵",organ:"肝",tip:"肝气最旺易上火。菊花枸杞疏肝。忌发怒",avoid:"发怒油腻"},谷雨:{s:"春",rise:"6:00",sleep:"23:00",drink:"山药水温饮",organ:"脾胃",tip:"春夏之交雨水多湿气伤脾。薏米红豆汤利湿",avoid:"生冷甜腻"},立夏:{s:"夏",rise:"5:45",sleep:"23:00",drink:"山药水温饮",organ:"心",tip:"阳气外浮早起养阳。午间小憩15分钟养心",avoid:"冰水大汗"},小满:{s:"夏",rise:"5:45",sleep:"23:00",drink:"山药水温饮",organ:"脾胃",tip:"湿热交蒸。苦瓜冬瓜赤小豆利湿三宝。西瓜常温吃",avoid:"冰镇贪凉甜腻"},芒种:{s:"夏",rise:"5:45",sleep:"23:00",drink:"山药水温饮",organ:"心脾",tip:"全年湿气最重。午休不可省。饮食宁淡勿腻",avoid:"冰镇油腻"},夏至:{s:"夏",rise:"5:45",sleep:"23:30",drink:"山药水+百合2片",organ:"心",tip:"阳极阴生宜清补。百合莲子绿豆养心阴",avoid:"大热大寒冰镇"},小暑:{s:"夏",rise:"5:45",sleep:"23:30",drink:"山药水温饮",organ:"心脾",tip:"暑热伤气多吃瓜。晨练趁凉热时不动",avoid:"暴晒冰水"},大暑:{s:"夏",rise:"6:00",sleep:"23:30",drink:"山药水温饮",organ:"心脾",tip:"全年最热。酸梅汤绿豆汤解暑不加冰",avoid:"冰镇暴晒肥甘"},立秋:{s:"秋",rise:"6:15",sleep:"22:30",drink:"山药水温饮",organ:"肺",tip:"秋燥初起。梨银耳百合润肺。不急贴秋膘",avoid:"辛辣燥热"},处暑:{s:"秋",rise:"6:15",sleep:"22:30",drink:"山药水温饮",organ:"脾胃",tip:"暑气渐消脾胃渐苏。仍宜清淡",avoid:"生冷"},白露:{s:"秋",rise:"6:30",sleep:"22:30",drink:"山药水+红枣1颗",organ:"肺脾",tip:"夜凉昼热脾胃弱的人忌生冷。腹部保暖",avoid:"生冷露腹"},秋分:{s:"秋",rise:"6:30",sleep:"22:30",drink:"山药水+红枣1颗",organ:"肺脾",tip:"阴阳平衡最宜调理。早卧早起与鸡俱兴",avoid:"过偏"},寒露:{s:"秋",rise:"6:45",sleep:"22:30",drink:"山药水+红枣2颗+姜1片",organ:"脾胃",tip:"寒气初至温补脾胃。山药红枣小米粥。忌一切冷食",avoid:"生冷寒凉"},霜降:{s:"秋",rise:"6:45",sleep:"22:30",drink:"山药水+红枣枸杞",organ:"脾胃",tip:"秋冬过渡可煲汤。山药排骨汤温补不腻",avoid:"生冷油腻"},立冬:{s:"冬",rise:"6:45",sleep:"22:30",drink:"山药水+红枣枸杞",organ:"肾",tip:"冬藏开始早睡晚起待日光。羊肉核桃温补",avoid:"生冷大汗"},小雪:{s:"冬",rise:"7:00",sleep:"22:30",drink:"山药水+红枣枸杞姜",organ:"肾脾",tip:"寒气渐深。泡脚15分钟/晚驱寒引火归元",avoid:"生冷"},大雪:{s:"冬",rise:"7:00",sleep:"22:30",drink:"山药水+红枣枸杞姜",organ:"肾",tip:"阴气最盛保温第一。泡脚15分钟户外运动可减",avoid:"生冷寒凉"},冬至:{s:"冬",rise:"7:00",sleep:"22:30",drink:"山药水+红枣桂圆",organ:"肾",tip:"一阳来复全年进补最佳。早睡比任何补药管用",avoid:"生冷熬夜"},小寒:{s:"冬",rise:"7:00",sleep:"22:30",drink:"山药水+红枣桂圆姜",organ:"肾脾",tip:"全年最冷养藏为主。泡脚+保暖+减户外运动",avoid:"生冷受寒"},大寒:{s:"冬",rise:"7:00",sleep:"22:30",drink:"山药水+红枣桂圆",organ:"脾肾",tip:"寒极将春温补收尾。静待立春",avoid:"生冷"}};
 
-const SEASON_CONFIG = {
-  "立春":{s:"春",rise:"6:00",sleep:"23:00",sweat:"微汗，助阳气生发",food:"辛温发散",drink:"山药水温饮",avoid:"生冷、发怒",organ:"肝",tip:"阳气初生，早睡早起多散步。葱姜韭菜辛温发散"},
-  "雨水":{s:"春",rise:"6:00",sleep:"23:00",sweat:"微汗",food:"健脾祛湿",drink:"山药水温饮",avoid:"生冷、油腻",organ:"脾",tip:"雨水湿气起。山药茯苓薏米——脾虚的人这个月重点吃"},
-  "惊蛰":{s:"春",rise:"6:00",sleep:"23:00",sweat:"舒展微汗",food:"辛甘发散",drink:"山药水+1片姜",avoid:"大怒、油腻",organ:"肝",tip:"万物苏醒肝气升发。少怒多舒展。芽菜当令"},
-  "春分":{s:"春",rise:"6:15",sleep:"23:00",sweat:"适度",food:"均衡清淡",drink:"山药水温饮",avoid:"过偏",organ:"肝脾",tip:"阴阳各半饮食最宜均衡。多食芽菜"},
-  "清明":{s:"春",rise:"6:00",sleep:"23:00",sweat:"多户外",food:"疏肝清火",drink:"山药水+菊花1朵",avoid:"发怒油腻",organ:"肝",tip:"肝气最旺易上火。菊花枸杞疏肝。忌发怒"},
-  "谷雨":{s:"春",rise:"6:00",sleep:"23:00",sweat:"适度出汗",food:"健脾利湿",drink:"山药水温饮",avoid:"生冷甜腻",organ:"脾胃",tip:"春夏之交雨水多湿气伤脾。薏米红豆汤利湿"},
-  "立夏":{s:"夏",rise:"5:45",sleep:"23:00",sweat:"微汗即可",food:"清淡略苦",drink:"山药水温饮",avoid:"冰水大汗",organ:"心",tip:"阳气外浮早起养阳。午间小憩15分钟养心"},
-  "小满":{s:"夏",rise:"5:45",sleep:"23:00",sweat:"微汗排湿",food:"清热利湿",drink:"山药水温饮",avoid:"冰镇贪凉甜腻",organ:"脾胃",tip:"湿热交蒸。苦瓜冬瓜赤小豆利湿三宝。西瓜常温吃"},
-  "芒种":{s:"夏",rise:"5:45",sleep:"23:00",sweat:"适度排汗",food:"清淡利湿",drink:"山药水温饮",avoid:"冰镇油腻",organ:"心脾",tip:"全年湿气最重。午休不可省。饮食宁淡勿腻"},
-  "夏至":{s:"夏",rise:"5:45",sleep:"23:30",sweat:"微汗忌暴汗",food:"清补",drink:"山药水+百合2片",avoid:"大热大寒冰镇",organ:"心",tip:"阳极阴生宜清补。百合莲子绿豆养心阴"},
-  "小暑":{s:"夏",rise:"5:45",sleep:"23:30",sweat:"晨练微汗",food:"瓜类为主",drink:"山药水温饮",avoid:"暴晒冰水",organ:"心脾",tip:"暑热伤气多吃瓜。晨练趁凉热时不动"},
-  "大暑":{s:"夏",rise:"6:00",sleep:"23:30",sweat:"少量避暑",food:"解暑清热",drink:"山药水温饮",avoid:"冰镇暴晒肥甘",organ:"心脾",tip:"全年最热。酸梅汤绿豆汤解暑不加冰"},
-  "立秋":{s:"秋",rise:"6:15",sleep:"22:30",sweat:"微汗渐收",food:"润肺生津",drink:"山药水温饮",avoid:"辛辣燥热",organ:"肺",tip:"秋燥初起。梨银耳百合润肺。不急贴秋膘"},
-  "处暑":{s:"秋",rise:"6:15",sleep:"22:30",sweat:"适度",food:"清淡渐温",drink:"山药水温饮",avoid:"生冷",organ:"脾胃",tip:"暑气渐消脾胃渐苏。仍宜清淡"},
-  "白露":{s:"秋",rise:"6:30",sleep:"22:30",sweat:"微汗保暖",food:"温润",drink:"山药水+红枣1颗",avoid:"生冷露腹",organ:"肺脾",tip:"夜凉昼热脾胃弱的人忌生冷。腹部保暖"},
-  "秋分":{s:"秋",rise:"6:30",sleep:"22:30",sweat:"适度",food:"温润均衡",drink:"山药水+红枣1颗",avoid:"过偏",organ:"肺脾",tip:"阴阳平衡最宜调理。早卧早起与鸡俱兴"},
-  "寒露":{s:"秋",rise:"6:45",sleep:"22:30",sweat:"微汗保暖",food:"温脾胃",drink:"山药水+红枣2颗+姜1片",avoid:"生冷寒凉",organ:"脾胃",tip:"寒气初至温补脾胃。山药红枣小米粥。忌一切冷食"},
-  "霜降":{s:"秋",rise:"6:45",sleep:"22:30",sweat:"微汗保暖",food:"温补勿腻",drink:"山药水+红枣枸杞",avoid:"生冷油腻",organ:"脾胃",tip:"秋冬过渡可煲汤。山药排骨汤温补不腻"},
-  "立冬":{s:"冬",rise:"6:45",sleep:"22:30",sweat:"少汗藏为主",food:"温补肾阳",drink:"山药水+红枣枸杞",avoid:"生冷大汗",organ:"肾",tip:"冬藏开始早睡晚起待日光。羊肉核桃温补"},
-  "小雪":{s:"冬",rise:"7:00",sleep:"22:30",sweat:"少汗",food:"温阳",drink:"山药水+红枣枸杞姜",avoid:"生冷",organ:"肾脾",tip:"寒气渐深。泡脚15分钟/晚驱寒引火归元"},
-  "大雪":{s:"冬",rise:"7:00",sleep:"22:30",sweat:"尽量少汗",food:"温补",drink:"山药水+红枣枸杞姜",avoid:"生冷寒凉",organ:"肾",tip:"阴气最盛保温第一。泡脚15分钟户外运动可减"},
-  "冬至":{s:"冬",rise:"7:00",sleep:"22:30",sweat:"不汗",food:"温补最佳",drink:"山药水+红枣桂圆",avoid:"生冷熬夜",organ:"肾",tip:"一阳来复全年进补最佳。早睡比任何补药管用"},
-  "小寒":{s:"冬",rise:"7:00",sleep:"22:30",sweat:"不出汗",food:"养藏温补",drink:"山药水+红枣桂圆姜",avoid:"生冷受寒",organ:"肾脾",tip:"全年最冷养藏为主。泡脚+保暖+减户外运动"},
-  "大寒":{s:"冬",rise:"7:00",sleep:"22:30",sweat:"不出汗",food:"温补收尾",drink:"山药水+红枣桂圆",avoid:"生冷",organ:"脾肾",tip:"寒极将春温补收尾。静待立春"}
-};
-
-function getSolarTerm(d){
+function getTerm(d){
   let m=d.getMonth()+1,day=d.getDate();
-  // 1月1-19日视为"13月"以正确处理冬至→小寒→大寒的跨年
-  let dKey=(m===1&&day<20)?(m+12)*100+day:m*100+day;
-  let t=SOLAR_TERMS[SOLAR_TERMS.length-1][2];
+  let dk=(m===1&&day<20)?(m+12)*100+day:m*100+day;
+  let t=SOLAR_TERMS[SOLAR_TERMS.length-1][0];
   for(let i=0;i<SOLAR_TERMS.length;i++){
-    let[tm,td_,name]=SOLAR_TERMS[i];
-    let tKey=(tm===1&&td_<20)?(tm+12)*100+td_:tm*100+td_;
-    if(dKey>=tKey) t=name;else break;
+    let[nm,tm,td]=SOLAR_TERMS[i];
+    let tk=(tm===1&&td<20)?(tm+12)*100+td:tm*100+td;
+    if(dk>=tk) t=nm;else break;
   }
   return t;
 }
+function cfg(t){return SEASON_CFG[t]||SEASON_CFG["小满"]}
 
-function getConfig(term){return SEASON_CONFIG[term]||SEASON_CONFIG["小满"]}
-
-// ═══════════════════════════════════════
-// 核心逻辑
-// ═══════════════════════════════════════
-const today=new Date();
-const term=getSolarTerm(today);
-const cfg=getConfig(term);
-const todayKey=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+// ═══════════════════ 数据 ═══════════════════
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const term=getTerm(today);
+const C=cfg(term);
+const todayKey=fmtDate(today);
 const isWeekend=today.getDay()===0||today.getDay()===6;
 
-// 每天的任务列表
-function buildTasks(){
-  const morning=[{t:"坐起来不赖床不摸手机"},{t:cfg.drink+" 300ml → 补脾养胃"},{t:"揉腹顺时针2分钟 → 唤醒肠道"},{t:"排便（有就排不强蹲）"},{t:"空腹称重记录",w:true}];
-  const breakfast=[{t:"水煮蛋 ×2"},{t:"无糖豆浆 ×1（热）"},{t:"杂粮馒头 ×1（热透）"}];
-  if(!isWeekend) breakfast.push({t:"如有当季蔬菜→吃一份"});
-  const lunch=isWeekend
-    ?[{t:"自己做饭：蛋白+大量蔬菜+主食"},{t:"细嚼慢咽每口20下"}]
-    :[{t:"罗森：鸡胸肉1袋+溏心蛋1个+热炒蔬菜+米饭100g"},{t:"细嚼慢咽每口20下"},{t:"午休快走15分钟"}];
-  const afternoon=[{t:"15:30 饿了吃溏心蛋，不饿喝温水"},{t:"渴了喝温水全天约2-2.5L"},{t:cfg.sweat}];
-  const dinner=isWeekend
-    ?[{t:"自己做饭：蛋白+蔬菜+主食减半"},{t:"饭后走路10分钟→直接回家"}]
-    :[{t:"罗森：鸡胸肉1袋+烤红薯/热馒头+溏心蛋1个"},{t:"饭后走路10分钟→直接回家"}];
-  const evening=[];
-  if(cfg.s==="冬") evening.push({t:"热水泡脚15分钟→引火归元"});
-  else if(cfg.s==="夏") evening.push({t:"温水洗澡冲后颈3分钟→降温不伤阳"});
-  else evening.push({t:"热水洗澡冲后颈3分钟"});
-  evening.push({t:"不进厨房不喝酒🚫"});
-  evening.push({t:cfg.sleep+"上床手机放桌上"});
-  evening.push({t:"揉按足三里各1分钟"});
-  if(cfg.s==="冬"||cfg.s==="秋") evening.push({t:"揉按丰隆各1分钟→化痰"});
-  evening.push({t:cfg.sleep+"熄灯睡觉"});
-  return{morning,breakfast,lunch,afternoon,dinner,evening};
+function fmtDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+
+// ═══════════════════ 默认计划模板 ═══════════════════
+function defaultPlan(){
+  const p=[
+    {icon:"🌅",time:C.rise,title:"起床",items:[
+      "坐起来，不赖床，不摸手机",
+      C.drink+" 300ml → 补脾养胃",
+      "揉腹顺时针2分钟 → 唤醒肠道",
+      "排便（有就排，不强蹲）",
+      "空腹称重，记录"
+    ]},
+    {icon:"🍳",time:"8:30",title:"早餐",items:[
+      "水煮蛋 ×2",
+      isWeekend?"豆浆 ×1（热）":"无糖豆浆 ×1（热）",
+      "杂粮馒头 ×1（热透）",
+      isWeekend?"":"如有当季蔬菜 → 吃一份"
+    ].filter(Boolean)},
+    {icon:"🥗",time:"12:30",title:"午餐",items:isWeekend?[
+      "自己做饭：蛋白+大量蔬菜+主食",
+      "细嚼慢咽，每口20下"
+    ]:[
+      "罗森：鸡胸肉1袋+溏心蛋1个+热炒蔬菜+米饭100g",
+      "细嚼慢咽，每口20下",
+      "午休快走15分钟"
+    ]},
+    {icon:"🍵",time:"15:30",title:"下午",items:[
+      "饿了吃溏心蛋，不饿喝温水",
+      "渴了喝温水，全天约2-2.5L"
+    ]},
+    {icon:"🌙",time:"18:30",title:"晚餐",items:isWeekend?[
+      "自己做饭：蛋白+蔬菜+主食减半",
+      "饭后走路10分钟 → 直接回家"
+    ]:[
+      "罗森：鸡胸肉1袋+烤红薯/热馒头+溏心蛋1个",
+      "饭后走路10分钟 → 直接回家"
+    ]},
+    {icon:"🛁",time:"20:30",title:"到家",items:[
+      C.s==="冬"?"热水泡脚15分钟":"热水冲后颈3分钟",
+      "不进厨房，不喝酒 🚫",
+      C.sleep+"上床，手机放桌上",
+      "揉按足三里各1分钟",
+      C.sleep+"熄灯睡觉"
+    ]}
+  ];
+  return p;
 }
 
-const allTasks=buildTasks();
-const allTaskKeys=[];
-function collectKeys(){
-  for(let[block,items]of Object.entries(allTasks)){
-    items.forEach((item,i)=>{allTaskKeys.push(`${block}-${i}`)});
-  }
+function mustDos(){return["零酒精","每餐有热食","早起揉腹+"+C.drink,"午休走路+饭后走路",C.sleep+"前躺下"]}
+
+// ═══════════════════ localStorage ═══════════════════
+function S(){
+  let d;
+  try{d=JSON.parse(localStorage.getItem("hd2")||"{}")}catch(e){d={}}
+  if(!d.checks) d.checks={};
+  if(!d.weights) d.weights=[];
+  if(!d.plan) d.plan=null; // custom plan for today
+  if(!d.planTimes) d.planTimes={}; // custom times
+  if(!d.chats) d.chats=[];
+  if(!d.apiKey) d.apiKey="";
+  if(!d.apiModel) d.apiModel="google/gemini-2.0-flash-001";
+  return d;
 }
-collectKeys();
+function save(d){localStorage.setItem("hd2",JSON.stringify(d))}
+function todayChecks(){const d=S();return d.checks[todayKey]||{}}
+function setCheck(key,v){const d=S();if(!d.checks[todayKey])d.checks[todayKey]={};d.checks[todayKey][key]=v;save(d)}
 
-// Must-do 5
-const mustDos=[
-  "零酒精",
-  "每餐有热食",
-  "早起揉腹+"+cfg.drink,
-  "午休走路+饭后走路",
-  cfg.sleep+"前躺下"
-];
+// ═══════════════════ 获取今日计划 ═══════════════════
+function getPlan(){
+  const d=S();
+  if(d.plan&&d.plan.date===todayKey) return d.plan.blocks;
+  return defaultPlan();
+}
+function getPlanTimes(){
+  const d=S();
+  const times={};
+  const def=defaultPlan();
+  def.forEach(b=>{times[b.title]=b.time});
+  if(d.planTimes) Object.assign(times,d.planTimes);
+  return times;
+}
 
-// ═══════════════════════════════════════
-// 渲染
-// ═══════════════════════════════════════
-function render(){
-  document.getElementById("dateStr").textContent=`${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日 周${["日","一","二","三","四","五","六"][today.getDay()]}`;
-  document.getElementById("termName").textContent=term+" · 养"+cfg.organ;
-  document.getElementById("seasonTip").textContent=cfg.tip;
-  document.getElementById("riseTime").textContent=cfg.rise;
+// ═══════════════════ 渲染 ═══════════════════
+function renderAll(){
+  document.getElementById("dateStr").textContent=`${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日 周${"日一二三四五六"[today.getDay()]}`;
+  document.getElementById("termName").textContent=term+" · 养"+C.organ;
+  document.getElementById("seasonTip").textContent=C.tip;
+  document.getElementById("footerText").textContent=term+" · 养"+C.organ+" · 忌"+C.avoid;
 
-  renderBlock("list-morning",allTasks.morning);
-  renderBlock("list-breakfast",allTasks.breakfast);
-  renderBlock("list-lunch",allTasks.lunch);
-  renderBlock("list-afternoon",allTasks.afternoon);
-  renderBlock("list-dinner",allTasks.dinner);
-  renderBlock("list-evening",allTasks.evening);
+  const plan=getPlan();
+  const times=getPlanTimes();
+  const checks=todayChecks();
+  const container=document.getElementById("planBlocks");
+  let html="";
+  plan.forEach((block,bi)=>{
+    const t=times[block.title]||block.time;
+    html+=`<div class="section"><div class="section-title">${block.icon} ${block.title} <span class="time-edit" onclick="editTime('${block.title}')">${t}</span></div>`;
+    html+=`<div class="time-block" id="block-${bi}"><ul class="items">`;
+    block.items.forEach((item,ii)=>{
+      const key=`${bi}-${ii}`;
+      const checked=!!checks[key];
+      html+=`<li onclick="toggleCheck('${key}',this)" data-key="${key}">
+        <div class="checkbox${checked?' checked':''}"></div>
+        <span class="item-text" contenteditable="${isEditMode()}" onblur="saveItemText('${key}',this)" ondblclick="this.focus()">${escHtml(item)}</span>
+        <button class="del-btn" onclick="event.stopPropagation();delItem('${key}',${bi})">×</button>
+      </li>`;
+    });
+    html+=`</ul><button class="add-btn" onclick="addItem(${bi})">+ 添加一项</button></div></div>`;
+  });
+  container.innerHTML=html;
 
-  const mustList=document.getElementById("mustDoList");
-  mustList.innerHTML=mustDos.map(t=>`<li>${t}</li>`).join("");
+  // 检查各块是否完成
+  plan.forEach((block,bi)=>{
+    const allDone=block.items.every((_,ii)=>{
+      const key=`${bi}-${ii}`;
+      return !!checks[key];
+    });
+    const el=document.getElementById(`block-${bi}`);
+    if(el) el.classList.toggle("done",allDone&&block.items.length>0);
+  });
 
+  document.getElementById("mustDoList").innerHTML=mustDos().map(t=>`<li>${t}</li>`).join("");
+  document.body.classList.toggle("edit-mode",isEditMode());
   updateStats();
   renderHeatmap();
-  renderWeightChart();
-  updateWeightStats();
+  if(document.getElementById("tab-weight").classList.contains("active")) renderWeightChart();
+  if(document.getElementById("tab-ai").classList.contains("active")) renderInsights();
+  updateApiStatus();
+}
+function escHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+// ═══════════════════ 编辑功能 ═══════════════════
+let editMode=false;
+function isEditMode(){return editMode}
+function toggleEdit(){
+  editMode=!editMode;
+  document.getElementById("editToggle").classList.toggle("active",editMode);
+  renderAll();
 }
 
-function renderBlock(listId,items){
-  const list=document.getElementById(listId);
-  list.innerHTML=items.map((item,i)=>{
-    const key=`${listId.replace("list-","")}-${i}`;
-    const checked=getCheckState(key);
-    return `<li onclick="toggleCheck('${key}',this)" data-key="${key}">
-      <div class="checkbox${checked?' checked':''}"></div>
-      <span>${item.t}</span>
-      ${item.w?`<span class="extra" id="weight-display"></span>`:''}
-    </li>`;
-  }).join("");
+function editTime(title){
+  const times=getPlanTimes();
+  const cur=times[title]||"";
+  const n=prompt(`修改「${title}」的时间：`,cur);
+  if(n!==null&&n.trim()){
+    const d=S();
+    if(!d.planTimes) d.planTimes={};
+    d.planTimes[title]=n.trim();
+    save(d);
+    renderAll();
+  }
 }
 
-// ═══════════════════════════════════════
-// localStorage 操作
-// ═══════════════════════════════════════
-function getStorage(){try{return JSON.parse(localStorage.getItem("healthDash")||"{}")}catch(e){return{}}}
-function setStorage(d){localStorage.setItem("healthDash",JSON.stringify(d))}
-
-function getCheckState(key){
-  const d=getStorage();
-  if(!d.checks) d.checks={};
-  if(!d.checks[todayKey]) d.checks[todayKey]={};
-  return !!d.checks[todayKey][key];
+function saveItemText(key,el){
+  const plan=getPlan();
+  const [bi,ii]=key.split("-").map(Number);
+  if(!plan[bi]||!plan[bi].items[ii]) return;
+  const newText=el.textContent.trim();
+  if(newText&&newText!==plan[bi].items[ii]){
+    // Save custom plan
+    const d=S();
+    if(!d.plan||d.plan.date!==todayKey){
+      d.plan={date:todayKey,blocks:JSON.parse(JSON.stringify(getPlan()))};
+    }
+    d.plan.blocks[bi].items[ii]=newText;
+    save(d);
+  }
 }
 
+function delItem(key,bi){
+  if(!confirm("删除这一项？")) return;
+  const d=S();
+  if(!d.plan||d.plan.date!==todayKey){
+    d.plan={date:todayKey,blocks:JSON.parse(JSON.stringify(getPlan()))};
+  }
+  d.plan.blocks[bi].items=d.plan.blocks[bi].items.filter((_,i)=>`${bi}-${i}`!==key);
+  // 删除对应的 check 记录
+  if(d.checks[todayKey]) delete d.checks[todayKey][key];
+  save(d);
+  renderAll();
+}
+
+function addItem(bi){
+  const text=prompt("新项目内容：");
+  if(!text||!text.trim()) return;
+  const d=S();
+  if(!d.plan||d.plan.date!==todayKey){
+    d.plan={date:todayKey,blocks:JSON.parse(JSON.stringify(getPlan()))};
+  }
+  d.plan.blocks[bi].items.push(text.trim());
+  save(d);
+  renderAll();
+}
+
+function resetToday(){
+  if(!confirm("重置今日所有打卡记录和自定义修改？")) return;
+  const d=S();
+  delete d.checks[todayKey];
+  d.plan=null;
+  d.planTimes={};
+  save(d);
+  editMode=false;
+  document.getElementById("editToggle").classList.remove("active");
+  renderAll();
+}
+
+// ═══════════════════ 打卡 ═══════════════════
 function toggleCheck(key,el){
-  const d=getStorage();
-  if(!d.checks) d.checks={};
-  if(!d.checks[todayKey]) d.checks[todayKey]={};
-  d.checks[todayKey][key]=!d.checks[todayKey][key];
-  setStorage(d);
+  const checks=todayChecks();
+  const newVal=!checks[key];
+  setCheck(key,newVal);
   const cb=el.querySelector(".checkbox");
-  if(d.checks[todayKey][key]) cb.classList.add("checked");
-  else cb.classList.remove("checked");
+  if(cb) cb.classList.toggle("checked",newVal);
   const block=el.closest(".time-block");
-  if(block) block.classList.toggle("done",isBlockDone(block));
+  if(block){
+    const bi=parseInt(block.id.replace("block-",""));
+    const plan=getPlan();
+    const allDone=plan[bi].items.every((_,ii)=>{
+      const k=`${bi}-${ii}`;
+      const c=todayChecks();
+      return !!c[k];
+    });
+    block.classList.toggle("done",allDone&&plan[bi].items.length>0);
+  }
   updateStats();
-}
-
-function isBlockDone(block){
-  const lis=block.querySelectorAll("li");
-  if(lis.length===0) return false;
-  return Array.from(lis).every(li=>{
-    const cb=li.querySelector(".checkbox");
-    return cb&&cb.classList.contains("checked");
-  });
 }
 
 function updateStats(){
-  const d=getStorage();
-  const checks=d.checks&&d.checks[todayKey]?d.checks[todayKey]:{};
-  const done=Object.values(checks).filter(Boolean).length;
-  const total=allTaskKeys.length;
-  const pct=total>0?Math.round(done/total*100):0;
-  document.getElementById("completionPct").textContent=pct+"%";
+  const checks=todayChecks();
+  const plan=getPlan();
+  let total=0,done=0;
+  plan.forEach((block,bi)=>{
+    block.items.forEach((_,ii)=>{
+      total++;
+      if(checks[`${bi}-${ii}`]) done++;
+    });
+  });
+  document.getElementById("completionPct").textContent=total>0?Math.round(done/total*100)+"%":"0%";
 
-  // 连续达标天数（80%以上算达标）
+  // Streak
   let streak=0;
-  const now=new Date();
   for(let i=0;i<365;i++){
-    const d2=new Date(now);d2.setDate(d2.getDate()-i);
-    const k=`${d2.getFullYear()}-${String(d2.getMonth()+1).padStart(2,"0")}-${String(d2.getDate()).padStart(2,"0")}`;
-    const c=d.checks&&d.checks[k]?d.checks[k]:{};
-    const totalK=allTaskKeys.length;
-    const doneK=Object.values(c).filter(Boolean).length;
-    if(doneK/totalK>=0.8) streak++;
+    const d2=new Date(today);d2.setDate(d2.getDate()-i);
+    const k=fmtDate(d2);
+    const c=(S().checks[k]||{});
+    const p=i===0?plan:null; // only use today's plan for today
+    // for past days, count how many items were checked
+    const doneC=Object.values(c).filter(Boolean).length;
+    if(i===0&&total>0){
+      if(done/total>=0.8) streak++;
+      else break;
+    }else if(doneC>=5) streak++; // approximate for past days
     else break;
   }
   document.getElementById("streakCount").textContent=streak;
 
-  // 体重
-  const weights=d.weights||[];
-  const todayW=weights.find(w=>w.date===todayKey);
-  document.getElementById("todayWeight").textContent=todayW?todayW.weight:"--";
-
-  // 更新体重输入框
-  if(todayW) document.getElementById("weightInput").value=todayW.weight;
+  // Weight
+  const weights=(S().weights||[]).sort((a,b)=>a.date.localeCompare(b.date));
+  const tw=weights.find(w=>w.date===todayKey);
+  document.getElementById("todayWeight").textContent=tw?tw.weight:"--";
+  if(tw) document.getElementById("weightInput").value=tw.weight;
 }
 
+// ═══════════════════ 体重 ═══════════════════
 function saveWeight(){
   const val=parseFloat(document.getElementById("weightInput").value);
   if(!val||val<40||val>150) return;
-  const d=getStorage();
+  const d=S();
   if(!d.weights) d.weights=[];
   const idx=d.weights.findIndex(w=>w.date===todayKey);
   if(idx>=0) d.weights[idx].weight=val;
   else d.weights.push({date:todayKey,weight:val});
   d.weights.sort((a,b)=>a.date.localeCompare(b.date));
-  setStorage(d);
+  save(d);
   updateStats();
   renderWeightChart();
   updateWeightStats();
-  // 更新体重显示
-  document.querySelectorAll("#list-morning li").forEach(li=>{
-    if(li.querySelector(".extra")) li.querySelector(".extra").textContent=val+" kg";
-  });
 }
 
 function updateWeightStats(){
-  const d=getStorage();
-  const weights=(d.weights||[]).sort((a,b)=>a.date.localeCompare(b.date));
-  if(weights.length===0){
-    document.getElementById("weightLost").textContent="--";
-    document.getElementById("weightRemain").text="--";
-    return;
-  }
+  const weights=(S().weights||[]).sort((a,b)=>a.date.localeCompare(b.date));
+  if(weights.length===0){document.getElementById("weightLost").textContent="--";document.getElementById("weightRemain").textContent="--";return}
   const first=weights[0].weight;
   const last=weights[weights.length-1].weight;
-  const lost=(first-last).toFixed(1);
-  const remain=(last-69).toFixed(1);
-  document.getElementById("weightLost").textContent=lost>0?lost:0;
-  document.getElementById("weightRemain").textContent=remain>0?remain:0;
+  document.getElementById("weightLost").textContent=(first-last).toFixed(1);
+  document.getElementById("weightRemain").textContent=Math.max(0,last-69).toFixed(1);
 }
 
-// ═══════════════════════════════════════
-// 体重图表 (Canvas)
-// ═══════════════════════════════════════
 function renderWeightChart(){
   const canvas=document.getElementById("weightChart");
   if(!canvas) return;
   const ctx=canvas.getContext("2d");
   const dpr=window.devicePixelRatio||1;
   const rect=canvas.parentElement.getBoundingClientRect();
-  canvas.width=rect.width*dpr;
-  canvas.height=200*dpr;
-  canvas.style.width=rect.width+"px";
-  canvas.style.height="200px";
+  canvas.width=rect.width*dpr;canvas.height=180*dpr;
+  canvas.style.width=rect.width+"px";canvas.style.height="180px";
   ctx.scale(dpr,dpr);
-  const w=rect.width-20;
-  const h=180;
-  const pad={t:10,r:10,b:30,l:45};
-
-  const weights=(getStorage().weights||[]).sort((a,b)=>a.date.localeCompare(b.date));
+  const w=rect.width-16,h=160,pad={t:8,r:8,b:28,l:40};
+  const weights=(S().weights||[]).sort((a,b)=>a.date.localeCompare(b.date));
   ctx.clearRect(0,0,canvas.width,canvas.height);
 
-  // 背景网格
-  ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--border").trim()||"#e8e8e4";
+  ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--border").trim()||"#e8e8e4";
   ctx.lineWidth=.5;
-  for(let i=0;i<5;i++){
-    const y=pad.t+(h-pad.t-pad.b)/4*i;
-    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
-  }
+  for(let i=0;i<5;i++){const y=pad.t+(h-pad.t-pad.b)/4*i;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke()}
 
-  // 目标线
-  const yMin=62;const yMax=82;const yRange=yMax-yMin;
-  const goalY=pad.t+(yMax-69)/yRange*(h-pad.t-pad.b);
-  ctx.strokeStyle="#4caf50";
-  ctx.lineWidth=1;
-  ctx.setLineDash([4,4]);
+  const yMin=62,yMax=82;
+  const goalY=pad.t+(yMax-69)/(yMax-yMin)*(h-pad.t-pad.b);
+  ctx.strokeStyle="#4caf50";ctx.lineWidth=1;ctx.setLineDash([4,4]);
   ctx.beginPath();ctx.moveTo(pad.l,goalY);ctx.lineTo(w-pad.r,goalY);ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle="#4caf50";ctx.font="10px -apple-system";ctx.fillText("目标69kg",w-pad.r-50,goalY-4);
+  ctx.setLineDash([]);ctx.fillStyle="#4caf50";ctx.font="10px -apple-system";ctx.fillText("目标 69",w-pad.r-45,goalY-4);
 
-  // Y轴标签
-  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted").trim()||"#888";
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--muted").trim()||"#888";
   ctx.font="10px -apple-system";
-  for(let i=0;i<5;i++){
-    const v=Math.round(yMax-(yRange/4)*i);
-    const y=pad.t+(h-pad.t-pad.b)/4*i;
-    ctx.fillText(v,6,y+4);
-  }
+  for(let i=0;i<5;i++){const v=Math.round(yMax-(yMax-yMin)/4*i);ctx.fillText(v,4,pad.t+(h-pad.t-pad.b)/4*i+4)}
 
-  // 无数据
   if(weights.length<2){ctx.fillStyle="#888";ctx.font="13px -apple-system";ctx.fillText("记录体重后显示趋势",w/2-50,h/2);return}
 
-  // 画线
-  const pts=weights.map((wp,i)=>{
-    const x=pad.l+(w-pad.l-pad.r)/(weights.length-1||1)*i;
-    const y=pad.t+(yMax-wp.weight)/yRange*(h-pad.t-pad.b);
-    return{x,y,w:wp.weight,d:wp.date};
-  });
-
-  // 面积
-  ctx.beginPath();ctx.moveTo(pts[0].x,pad.t+h-pad.t-pad.b);
-  pts.forEach(p=>ctx.lineTo(p.x,p.y));
-  ctx.lineTo(pts[pts.length-1].x,pad.t+h-pad.t-pad.b);
-  ctx.closePath();
-  const grad=ctx.createLinearGradient(0,pad.t,0,h-pad.b);
-  grad.addColorStop(0,"rgba(91,140,90,0.15)");grad.addColorStop(1,"rgba(91,140,90,0)");
-  ctx.fillStyle=grad;ctx.fill();
-
-  // 线
-  ctx.strokeStyle="#5b8c5a";ctx.lineWidth=2;ctx.lineJoin="round";
-  ctx.beginPath();pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));ctx.stroke();
-
-  // 点
+  const pts=weights.map((wp,i)=>({x:pad.l+(w-pad.l-pad.r)/(weights.length-1||1)*i,y:pad.t+(yMax-wp.weight)/(yMax-yMin)*(h-pad.t-pad.b),w:wp.weight}));
+  ctx.beginPath();ctx.moveTo(pts[0].x,pad.t+h-pad.t-pad.b);pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.lineTo(pts[pts.length-1].x,pad.t+h-pad.t-pad.b);ctx.closePath();
+  const grad=ctx.createLinearGradient(0,pad.t,0,h-pad.b);grad.addColorStop(0,"rgba(91,140,90,0.15)");grad.addColorStop(1,"rgba(91,140,90,0)");ctx.fillStyle=grad;ctx.fill();
+  ctx.strokeStyle="#5b8c5a";ctx.lineWidth=2;ctx.lineJoin="round";ctx.beginPath();pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));ctx.stroke();
   pts.forEach(p=>{ctx.fillStyle="#5b8c5a";ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill()});
-
-  // 最新值
-  const last=pts[pts.length-1];
-  ctx.fillStyle="#1a1a1a";ctx.font="bold 12px -apple-system";ctx.fillText(last.w+"kg",last.x-15,last.y-8);
+  const last=pts[pts.length-1];ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--text").trim()||"#1a1a1a";ctx.font="bold 12px -apple-system";ctx.fillText(last.w+"kg",last.x-15,last.y-8);
 }
 
-// ═══════════════════════════════════════
-// 热力图
-// ═══════════════════════════════════════
+// ═══════════════════ 热力图 ═══════════════════
 function renderHeatmap(){
   const container=document.getElementById("heatmap");
-  const d=getStorage();
-  const checks=d.checks||{};
+  if(!container) return;
+  const d=S();
   let html="";
-  const now=new Date();
   for(let i=83;i>=0;i--){
-    const d2=new Date(now);d2.setDate(d2.getDate()-i);
-    const k=`${d2.getFullYear()}-${String(d2.getMonth()+1).padStart(2,"0")}-${String(d2.getDate()).padStart(2,"0")}`;
-    const c=checks[k]||{};
+    const d2=new Date(today);d2.setDate(d2.getDate()-i);
+    const k=fmtDate(d2);
+    const c=d.checks[k]||{};
     const done=Object.values(c).filter(Boolean).length;
-    const total=allTaskKeys.length;
-    let level=0;
-    if(total>0){
-      const r=done/total;
-      if(r>=1) level=5;else if(r>=0.8) level=4;else if(r>=0.6) level=3;else if(r>=0.4) level=2;else if(r>=0.2) level=1;
-    }
-    html+=`<div class="day d${level}" title="${k}: ${done}/${total}"></div>`;
+    let lv=0;
+    if(done>=15) lv=5;else if(done>=12) lv=4;else if(done>=8) lv=3;else if(done>=4) lv=2;else if(done>=1) lv=1;
+    html+=`<div class="day d${lv}" title="${k}: ${done}项完成"></div>`;
   }
   container.innerHTML=html;
 }
 
+// ═══════════════════ AI 分析引擎 ═══════════════════
+function generateInsights(){
+  const d=S();
+  const weights=(d.weights||[]).sort((a,b)=>a.date.localeCompare(b.date));
+  const insights=[];
+
+  // 体重分析
+  if(weights.length>=2){
+    const first=weights[0],last=weights[weights.length-1];
+    const days=(new Date(last.date)-new Date(first.date))/86400000;
+    const lost=first.weight-last.weight;
+    const rate=days>0?(lost/days*7):0;
+    insights.push({icon:"📉",text:`从${first.date}到${last.date}（${Math.round(days)}天），体重从 ${first.weight}kg → ${last.weight}kg，减了 <b>${lost.toFixed(1)}kg</b>。周均速度：${rate.toFixed(2)}kg/周。`});
+    if(rate>1) insights.push({icon:"⚠️",text:"减重速度偏快（>1kg/周），注意肌肉流失风险，建议适当增加热量摄入。"});
+    else if(rate<0.2&&lost<1) insights.push({icon:"💡",text:"减重速度偏慢。检查是否严格执行了饮食和运动计划，可能的热量缺口不够。"});
+    else if(rate>=0.3&&rate<=1) insights.push({icon:"✅",text:"减重速度在健康范围内（0.3-1kg/周），继续保持！"});
+
+    if(weights.length>=3){
+      const recent=weights.slice(-7);
+      const trend=recent[recent.length-1].weight-recent[0].weight;
+      if(trend>0.3) insights.push({icon:"🔴",text:"近7天体重呈上升趋势。回顾饮食和运动是否有松懈。"});
+      else if(trend<-0.5) insights.push({icon:"🟢",text:"近7天体重持续下降，趋势良好。"});
+    }
+
+    if(last.weight>69){
+      const remain=last.weight-69;
+      const weeks=rate>0?remain/rate:999;
+      if(weeks<52) insights.push({icon:"🎯",text:`按当前速度，预计 <b>${Math.ceil(weeks)} 周</b>后达到目标体重 69kg。`});
+    }
+  }else{
+    insights.push({icon:"📝",text:"还没有足够的体重数据。每天早晨空腹称重并记录，我会帮你分析趋势。"});
+  }
+
+  // 打卡分析
+  const allChecks=d.checks||{};
+  const last7=[];
+  for(let i=0;i<7;i++){const d2=new Date(today);d2.setDate(d2.getDate()-i);last7.push(fmtDate(d2))}
+  const weekDone=last7.map(k=>{const c=allChecks[k]||{};return Object.values(c).filter(Boolean).length});
+  const weekTotal=weekDone.reduce((a,b)=>a+b,0);
+  const weekAvg=weekDone.reduce((a,b)=>a+b,0)/7;
+  insights.push({icon:"📊",text:`过去7天共完成 <b>${weekTotal}</b> 项打卡，日均 <b>${weekAvg.toFixed(0)}</b> 项。`});
+
+  // 找出最常漏的
+  const missCount={};
+  last7.forEach(k=>{
+    const plan=getPlan();
+    plan.forEach((block,bi)=>{
+      block.items.forEach((_,ii)=>{
+        const key=`${bi}-${ii}`;
+        if(!allChecks[k]||!allChecks[k][key]){
+          const label=block.items[ii].substring(0,20);
+          missCount[label]= (missCount[label]||0)+1;
+        }
+      });
+    });
+  });
+  const sorted=Object.entries(missCount).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  if(sorted.length>0&&sorted[0][1]>=3){
+    insights.push({icon:"👀",text:`最常漏掉：<b>"${sorted[0][0]}"</b>（7天漏${sorted[0][1]}次）${sorted[1]?`、<b>"${sorted[1][0]}"</b>（漏${sorted[1][1]}次）`:""}`});
+  }
+
+  // 周末vs工作日
+  const satDone=[],wdDone=[];
+  last7.forEach(k=>{
+    const d2=new Date(k+"T00:00:00");
+    const day=d2.getDay();
+    const c=allChecks[k]||{};
+    const done=Object.values(c).filter(Boolean).length;
+    if(day===0||day===6) satDone.push(done);
+    else wdDone.push(done);
+  });
+  if(satDone.length>0&&wdDone.length>0){
+    const satAvg=satDone.reduce((a,b)=>a+b,0)/satDone.length;
+    const wdAvg=wdDone.reduce((a,b)=>a+b,0)/wdDone.length;
+    if(satAvg<wdAvg-2) insights.push({icon:"📅",text:`周末完成率（均${satAvg.toFixed(0)}项）明显低于工作日（均${wdAvg.toFixed(0)}项）。周末是薄弱环节。`});
+  }
+
+  // 连续达标
+  let streak=0;
+  for(let i=0;i<365;i++){const d2=new Date(today);d2.setDate(d2.getDate()-i);const k=fmtDate(d2);const c=allChecks[k]||{};const done=Object.values(c).filter(Boolean).length;if(done>=5) streak++;else break}
+  insights.push({icon:streak>=7?"🔥":"📌",text:`当前连续达标 <b>${streak}</b> 天。${streak>=7?"非常棒！":"继续加油，先做到连续7天！"}`});
+
+  return insights;
+}
+
+function renderInsights(){
+  const insights=generateInsights();
+  document.getElementById("insightContent").innerHTML=insights.map(i=>`<div class="insight-item"><span class="insight-icon">${i.icon}</span>${i.text}</div>`).join("");
+}
+
+// ═══════════════════ AI 聊天 ═══════════════════
+function formatContextForAI(){
+  const d=S();
+  const weights=(d.weights||[]).sort((a,b)=>a.date.localeCompare(b.date));
+  const checks=todayChecks();
+  const plan=getPlan();
+  let ctx=`## 用户健康数据\n\n`;
+  ctx+=`日期：${todayKey}\n节气：${term}\n`;
+  ctx+=`体重记录：${weights.map(w=>`${w.date}:${w.weight}kg`).join("，")||"无"}\n`;
+  const done=Object.values(checks).filter(Boolean).length;
+  let total=0;plan.forEach(b=>b.items.forEach(()=>total++));
+  ctx+=`今日完成：${done}/${total}\n`;
+  ctx+=`今日计划：\n`;
+  plan.forEach(b=>{ctx+=`【${b.title}(${b.time})】${b.items.join("；")}\n`});
+  ctx+=`必守规则：${mustDos().join("；")}\n`;
+  return ctx;
+}
+
+async function sendChat(){
+  const input=document.getElementById("chatInput");
+  const msg=input.value.trim();
+  if(!msg) return;
+  input.value="";
+  const msgs=document.getElementById("chatMessages");
+  msgs.innerHTML+=`<div class="chat-msg user">${escHtml(msg)}</div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+
+  const d=S();
+  const apiKey=d.apiKey||"";
+
+  if(!apiKey){
+    // 离线模式 - 规则回复
+    let reply=offlineReply(msg);
+    msgs.innerHTML+=`<div class="chat-msg ai">${reply}</div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+    return;
+  }
+
+  // 在线模式 - 调用 LLM
+  msgs.innerHTML+=`<div class="chat-msg ai" id="thinkingMsg">思考中…</div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+
+  try{
+    const resp=await fetch("https://openrouter.ai/api/v1/chat/completions",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":`Bearer ${apiKey}`},
+      body:JSON.stringify({
+        model:d.apiModel||"google/gemini-2.0-flash-001",
+        messages:[
+          {role:"system",content:`你是用户的个人健康助手。你有以下用户数据：\n\n${formatContextForAI()}\n\n请基于数据给出简短、实用、鼓励的回答。用中文。不超过200字。`},
+          {role:"user",content:msg}
+        ],
+        max_tokens:400
+      })
+    });
+    const data=await resp.json();
+    document.getElementById("thinkingMsg")?.remove();
+    const reply=data.choices?.[0]?.message?.content||"抱歉，API 返回异常，请检查 Key 或稍后再试。";
+    msgs.innerHTML+=`<div class="chat-msg ai">${reply.replace(/\n/g,"<br>")}</div>`;
+  }catch(e){
+    document.getElementById("thinkingMsg")?.remove();
+    msgs.innerHTML+=`<div class="chat-msg ai">请求失败：${escHtml(e.message)}。请检查网络或 API Key。</div>`;
+  }
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function offlineReply(msg){
+  const q=msg.toLowerCase();
+  const d=S();
+  const weights=(d.weights||[]).sort((a,b)=>a.date.localeCompare(b.date));
+
+  if(q.includes("体重")||q.includes("趋势")||q.includes("减了")){
+    if(weights.length<2) return "目前体重数据还不够。每天早晨空腹称重记录，有3天以上数据后我就能分析趋势了。";
+    const first=weights[0],last=weights[weights.length-1];
+    const lost=first.weight-last.weight;
+    const days=(new Date(last.date)-new Date(first.date))/86400000;
+    const rate=days>0?(lost/days*7):0;
+    return `📉 ${Math.round(days)}天从${first.weight}kg→${last.weight}kg，减了<b>${lost.toFixed(1)}kg</b>，周均<b>${rate.toFixed(2)}kg</b>。${rate>0.3&&rate<=1?"速度健康，继续保持！":rate>1?"速度偏快，注意别掉肌肉。":"速度偏慢，检查饮食执行情况。"}`;
+  }
+  if(q.includes("建议")||q.includes("改进")||q.includes("怎么")){
+    const insights=generateInsights();
+    const weakOnes=insights.filter(i=>i.icon==="👀"||i.icon==="🔴"||i.icon==="📅");
+    if(weakOnes.length>0) return `根据你的数据，最需要改进的是：<br>${weakOnes.map(i=>i.text).join("<br>")}`;
+    return "目前数据表现不错！关键建议：<br>1. 保持每餐有热食<br>2. 午休+饭后走路不能省<br>3. 23:00前躺下比任何补品都管用<br>4. 每天称重记录，数据越多分析越准";
+  }
+  if(q.includes("饮食")||q.includes("吃")){
+    return `🍽️ 今日饮食原则：<br>• 每餐有热食（你脾胃弱，冷食伤脾）<br>• 蛋白优先：鸡胸肉/鸡蛋/鱼虾<br>• 蔬菜不限量<br>• 主食控制在100g/餐<br>• 全天喝温水2-2.5L<br>• 零酒精<br>• 当前节气「${term}」：${C.tip}`;
+  }
+  if(q.includes("运动")||q.includes("训练")||q.includes("练")){
+    return `🏃 今日运动安排：<br>• 午休快走15分钟<br>• 晚饭后走路10分钟<br>• 周六拉力带训练40分钟（循环6动作×3轮）<br>• 周日走路30-40分钟<br>• 步数目标：10000步<br>当前节气「${term}」运动原则：${C.s==="夏"?"微汗即可，大汗伤心":"适度出汗"}`;
+  }
+  if(q.includes("睡眠")||q.includes("睡觉")||q.includes("失眠")){
+    return `😴 睡眠建议：<br>• ${C.sleep}前躺下，手机放桌上<br>• 睡前不刷手机——肝藏魂，看屏幕扰动心神<br>• 热水冲后颈3分钟→迷走神经激活→助眠<br>• ${C.s==="夏"?"夏三月夜卧早起，23:00前睡即可":"秋冬宜早睡"}<br>• 当前连续达标：${(()=>{let s=0;for(let i=0;i<365;i++){const d2=new Date(today);d2.setDate(d2.getDate()-i);const c=(S().checks[fmtDate(d2)]||{});if(Object.values(c).filter(Boolean).length>=5)s++;else break}return s})()}天`;
+  }
+  if(q.includes("节气")||q.includes("养生")||q.includes("季节")){
+    return `🌿 当前节气：<b>${term}</b><br>${C.tip}<br>宜：${C.drink} / ${C.s==="夏"?"早起养阳":"顺应天时"}<br>忌：${C.avoid}<br>养：${C.organ}`;
+  }
+  // Default
+  const insights=generateInsights();
+  return `我是你的离线分析助手。以下是最新数据摘要：<br><br>${insights.slice(0,3).map(i=>i.text).join("<br><br>")}<br><br>💡 试试问我：<br>• "体重趋势" "饮食建议" "运动计划"<br>• 或配置 API Key 获取深度 AI 分析`;
+}
+
+function saveSettings(){
+  const d=S();
+  d.apiKey=document.getElementById("apiKey").value.trim();
+  d.apiModel=document.getElementById("apiModel").value.trim();
+  save(d);
+  updateApiStatus();
+}
+function updateApiStatus(){
+  const d=S();
+  const el=document.getElementById("apiStatus");
+  if(!el) return;
+  if(d.apiKey){
+    el.textContent="已配置";el.className="api-status ok";
+  }else{
+    el.textContent="未配置（离线分析可用）";el.className="api-status no";
+  }
+  document.getElementById("apiKey").value=d.apiKey||"";
+  document.getElementById("apiModel").value=d.apiModel||"google/gemini-2.0-flash-001";
+}
+
+// ═══════════════════ Tab 切换 ═══════════════════
 function switchTab(name){
-  document.querySelectorAll(".tab-bar button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".tab-bar button").forEach((b,i)=>{
+    const tabNames=["today","weight","history","ai"];
+    b.classList.toggle("active",tabNames[i]===name);
+  });
   document.querySelectorAll(".tab-content").forEach(t=>t.classList.remove("active"));
-  document.querySelector(`.tab-bar button:nth-child(${name==="today"?1:name==="weight"?2:3})`).classList.add("active");
   document.getElementById("tab-"+name).classList.add("active");
   if(name==="weight"){renderWeightChart();updateWeightStats()}
   if(name==="history") renderHeatmap();
+  if(name==="ai"){renderInsights();updateApiStatus()}
 }
 
-// 初始化
-render();
-
-// 每天重置显示的体重
-const d=getStorage();
-const weights=d.weights||[];
-const todayW=weights.find(w=>w.date===todayKey);
-if(todayW) document.querySelectorAll("#list-morning li").forEach(li=>{
-  if(li.querySelector(".extra")) li.querySelector(".extra").textContent=todayW.weight+" kg";
-});
-
-// 窗口大小变化时重绘图表
+// ═══════════════════ 初始化 ═══════════════════
+renderAll();
+updateApiStatus();
 window.addEventListener("resize",()=>{if(document.getElementById("tab-weight").classList.contains("active"))renderWeightChart()});
 </script>
 </body>
